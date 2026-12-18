@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arveen Khan — Backend & Security</title>
+<meta name="description" content="Arveen Khan — backend and cybersecurity student at Bennett University, freelance full-stack developer. Open to SDE and security roles.">
+<meta property="og:title" content="Arveen Khan — Backend & Security">
+<meta property="og:description" content="I build backends. Then I try to break them. B.Tech CSE (Cybersecurity), freelance full-stack developer, open to SDE and security roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arvinkhan.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f45ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111114'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#111114,#f1f1f3);--mute:light-dark(#62626b,#9d9da8);--line:light-dark(#e7e7ea,#26262c);--faint:light-dark(#d4d4da,#2e2e36);--blue:#2f45ff;--tom:#ff5a36;--sun:#ffc933;--pink:#ff8fc8;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(40px,6.4vw,88px)}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+@supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){.bar{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px;max-width:none}
+.lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.lg i{width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 13px var(--mono);font-style:normal;border-radius:7px}
+nav ul{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav ul a:hover{background:var(--line)}
+.dec{font:500 13px var(--mono);color:var(--mute);white-space:nowrap}.dec b{color:var(--blue);font-weight:600}
+@media(max-width:760px){nav ul li:nth-child(n+3),.dec{display:none}}
+</style>
+<div class="bar" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="lg" href="#top"><i>AK</i>Arveen Khan</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li><li><a href="#graph">Stack</a></li><li><a href="#path">Experience</a></li></ul>
+  <span class="dec" aria-hidden="true">decrypted <b id="dpct">0%</b></span>
+</div></nav>
+
+<style>
+.hero{min-height:100svh;padding:96px 0 40px;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;width:100%}
+.hero h1{font-size:clamp(60px,9.2vw,138px);line-height:.88;letter-spacing:-.055em;font-weight:850}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:var(--blue)}
+.tag{font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:28px 0 14px;max-width:20ch}
+.lead{color:var(--mute);max-width:40ch;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.lockw{position:relative;height:min(72svh,660px);min-height:380px}
+#lock{position:absolute;inset:0 0 30px 0;height:calc(100% - 30px)!important;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.state{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 13px var(--mono);color:var(--mute)}
+.state b{font-weight:600;color:var(--ink)}.state b.ok{color:var(--blue)}
+@media(max-width:900px){.hero{padding-top:80px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.lockw{height:52svh;min-height:300px;order:-1}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1><span>Arveen</span><span>Khan.</span></h1>
+    <p class="tag">I build backends. Then I try to break them.</p>
+    <p class="lead">Third-year B.Tech CSE (Cybersecurity) at Bennett University and freelance full-stack developer, working on payments, bookings, logistics and live camera feeds in Python and TypeScript.</p>
+    <div class="btns">
+      <a class="btn p" href="#work">See the work ↓</a>
+      <a class="btn" href="https://www.linkedin.com/in/arveen" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/arvinkhan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="lockw">
+    <canvas id="lock" aria-label="A 3D padlock drawn in ASCII characters. It unlocks as you scroll, or when clicked." role="img"></canvas>
+    <div class="state">state: <b id="lst">locked</b> · <span id="lhint">scroll or click to unlock</span></div>
+  </div>
+</div></header>
+
+<style>
+.tldr{padding:70px 0 110px}
+.tldr .wrap{display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;border-top:2px solid var(--ink);padding-top:30px}
+.tldr h2{font-size:22px;letter-spacing:-.01em;font-family:var(--mono);font-weight:600}
+.sum{font-size:clamp(26px,3.3vw,44px);font-weight:650;line-height:1.14;letter-spacing:-.025em;margin:0 0 44px;max-width:28ch}
+.sum mark{background:none;color:var(--blue)}
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cred{background:var(--c);color:var(--f);border-radius:24px;padding:22px 22px 24px;min-height:230px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cred:hover{transform:translateY(-8px) rotate(-1.2deg)}
+.cred .k{display:flex;justify-content:space-between;gap:8px;font:600 12.5px var(--mono);opacity:.8}
+.cred b{margin-top:auto;font-size:clamp(26px,2.4vw,34px);font-weight:850;letter-spacing:-.04em;line-height:1}
+.cred p{margin:0;font-size:15px;line-height:1.4;opacity:.88}
+@media(max-width:960px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.tldr .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.creds{grid-template-columns:minmax(0,1fr)}.cred{min-height:170px}}
+</style>
+<section class="tldr" aria-labelledby="tl"><div class="wrap">
+  <h2 id="tl">TL;DR</h2>
+  <div>
+    <p class="sum rv">Backend and security student, already <mark>freelancing full-stack</mark> for a real client. My public build, <mark>SwiftRoute</mark>, uses computer vision to give green lights to the lanes that need them. Open to SDE and security roles.</p>
+    <div class="creds rv">
+      <a class="cred" style="--c:#ff5a36;--f:#111114" href="https://brightmindsinstitute.in" target="_blank" rel="noopener"><span class="k"><span>freelance</span><span>live ↗</span></span><b>Shipping for a real client</b><p>Full-stack site for Bright Minds Institute, a NEET &amp; JEE coaching centre.</p></a>
+      <div class="cred" style="--c:#2f45ff;--f:#ffffff"><span class="k"><span>hackathon</span><span>★</span></span><b>Hackathon winner</b><p>Won a GeeksforGeeks hackathon, plus several others along the way.</p></div>
+      <div class="cred" style="--c:#ffc933;--f:#111114"><span class="k"><span>academics</span><span>top</span></span><b>9.03 CGPA, Dean's List</b><p>B.Tech CSE (Cybersecurity), Bennett University.</p></div>
+      <div class="cred" style="--c:#ff8fc8;--f:#111114"><span class="k"><span>abroad</span><span>MY</span></span><b>INTI, Malaysia</b><p>Two-month summer program, seven credit subjects.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#work{padding-bottom:60px}
+.wh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.wh p{margin:0;color:var(--mute);max-width:40ch}
+.cases{display:grid;gap:22px}
+.case{position:sticky;top:calc(84px + var(--i) * 16px);min-height:min(620px,calc(100svh - 120px));border-radius:28px;background:var(--c);color:var(--f);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden;box-shadow:0 -12px 40px -24px rgba(0,0,0,.35)}
+.ctext{padding:38px 40px;display:flex;flex-direction:column;gap:20px}
+.ctop{display:flex;align-items:center;gap:12px;font:600 14px var(--mono)}
+.ctop .pill{margin-left:auto;padding:5px 12px;border-radius:999px;border:1.5px solid currentColor;font-size:12.5px}
+.ctop .pill.live{background:var(--f);color:var(--c);border-color:var(--f)}
+.case h3{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.05em}
+.kv{display:grid;gap:14px;margin:0}
+.kv div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px}
+.kv dt{font:600 13px var(--mono);opacity:.72;padding-top:3px}
+.kv dd{margin:0;font-size:16px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.chips li{font:500 13px var(--mono);padding:5px 11px;border-radius:999px;border:1.5px solid currentColor;opacity:.9}
+.clink{margin-top:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.clink a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--f);color:var(--c);font-weight:700;text-decoration:none}
+.clink span{font:500 13px var(--mono);opacity:.75}
+.cart{position:relative;margin:14px;border-radius:18px;background:rgba(0,0,0,.08);overflow:hidden;min-height:320px}
+.cart canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:900px){.case{position:relative;top:auto;grid-template-columns:minmax(0,1fr);min-height:0}.cart{min-height:260px;order:-1}.ctext{padding:26px 22px 28px}.kv div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="work"><div class="wrap">
+  <div class="wh"><h2 class="dc">Case file.</h2><p>The problem, what I built and what it runs on. The ASCII is drawn live from what the project does.</p></div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<style>
+#graph{padding:120px 0 90px}
+.gh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:30px}
+.gh p{margin:0;color:var(--mute);max-width:44ch}
+.gbox{position:relative;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;background-image:radial-gradient(var(--faint) 1.2px,transparent 1.3px);background-size:22px 22px}
+#net{display:block;width:100%;height:min(600px,74svh);min-height:420px;touch-action:none;cursor:grab}
+.ghint{position:absolute;left:18px;bottom:14px;font:500 13px var(--mono);color:var(--mute);pointer-events:none}
+.gnote{margin:14px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.gh{grid-template-columns:minmax(0,1fr)}#net{touch-action:pan-y}}
+</style>
+<section id="graph"><div class="wrap">
+  <div class="gh"><h2 class="dc">The stack, as a graph.</h2><p>Every tool I use, grouped by what it's for, with SwiftRoute's stack wired in. Drag a node to pull the graph around, or hover to trace its links.</p></div>
+  <div class="gbox"><canvas id="net" aria-hidden="true"></canvas><span class="ghint">drag · hover · it's live</span></div>
+  <ul class="sr" id="netlist"></ul>
+  <p class="gnote">Also: C++ for DSA and coursework, and Git on every build.</p>
+</div></section>
+
+<style>
+#path{padding:60px 0 130px}
+.gcmd{font:500 15px var(--mono);color:var(--mute);margin:18px 0 0}.gcmd b{color:var(--ink);font-weight:600}
+.log{list-style:none;margin:40px 0 0;padding:0;border-top:2px solid var(--ink)}
+.log>li{display:grid;grid-template-columns:36px 92px minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:30px 0;border-bottom:1px solid var(--line);position:relative;transition:background .25s}
+.log>li:hover{background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.gr{position:relative}.gr::before{content:"";position:absolute;left:50%;top:-30px;bottom:-31px;width:3px;margin-left:-1.5px;background:var(--ink)}
+.log>li:first-child .gr::before{top:14px}.log>li:last-child .gr::before{bottom:auto;height:44px}
+.gr i{position:absolute;left:50%;top:6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);z-index:1}
+.log>li.head .gr i{background:var(--blue);border-color:var(--blue)}
+.log>li.wip .gr i{border-style:dashed;border-color:var(--blue)}
+.sha{font:600 14px var(--mono);color:var(--blue);padding-top:6px}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.refs span{font:600 12px var(--mono);padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.refs span.h{background:var(--blue);border-color:var(--blue);color:#fff}
+.log h3{font-size:clamp(24px,2.7vw,36px);letter-spacing:-.035em;line-height:1.05}
+.log .org{display:block;margin-top:6px;font-weight:600;color:var(--mute)}
+.log>li.wip h3{color:var(--blue)}
+.ld{display:flex;flex-direction:column;gap:14px}
+.ld p{margin:0;color:var(--mute)}
+.ld .chips{gap:7px}.ld .chips li{display:inline-block;border-color:var(--faint);opacity:1;padding:5px 12px;border-radius:999px;font:500 13px var(--mono);color:var(--ink)}
+.ld a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.ld a:hover{background:var(--blue);color:#fff}
+@media(max-width:860px){.log>li{grid-template-columns:30px minmax(0,1fr);gap:6px 16px}.sha{grid-column:2;padding-top:0}.log>li>div:nth-child(3),.ld{grid-column:2}}
+</style>
+<section id="path"><div class="wrap">
+  <h2 class="dc">Experience.</h2>
+  <p class="gcmd">$ <b>git log --graph --author=arveen</b></p>
+  <ol class="log">
+    <li class="rv wip"><div class="gr"><i></i></div><div class="sha">-------</div><div><div class="refs"><span>uncommitted</span></div><h3>Your team</h3><span class="org">next commit</span></div><div class="ld"><p>SDE and security internships and placement roles. Ready to merge.</p></div></li>
+    <li class="rv head"><div class="gr"><i></i></div><div class="sha">9c41e7a</div><div><div class="refs"><span class="h">HEAD → freelance</span><span>current</span></div><h3>Freelance full-stack developer</h3><span class="org">Bright Minds Institute · New Delhi</span></div><div class="ld"><p>Built and maintain the full website for a NEET, JEE and school coaching centre: program pages for NEET, IIT-JEE, Foundation and school classes, results and testimonials, an FAQ, free demo-class booking and an enquiry page with directions. Frontend plus a Node.js + Express backend with a WhatsApp integration.</p><ul class="chips"><li>Frontend</li><li>Node.js</li><li>Express</li><li>WhatsApp integration</li><li>SEO</li></ul><a href="https://brightmindsinstitute.in" target="_blank" rel="noopener">brightmindsinstitute.in ↗</a></div></li>
+    <li class="rv"><div class="gr"><i></i></div><div class="sha">5e2b8d0</div><div><div class="refs"><span>merged</span><span>tech team</span></div><h3>Tech team member</h3><span class="org">Bennett Hatchery · campus startup community</span></div><div class="ld"><p>Was on the tech team of Bennett Hatchery, the university's startup community, and helped run its events.</p></div></li>
+    <li class="rv"><div class="gr"><i></i></div><div class="sha">3a77f12</div><div><div class="refs"><span>merged</span><span>placements</span></div><h3>Contributor, placement club</h3><span class="org">Dean's Career Cloud · Bennett University</span></div><div class="ld"><p>Contributed to the college placement club and helped run college events.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+#contact{background:var(--ink);color:var(--bg);padding:120px 0 40px;border-radius:36px 36px 0 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.ch{font-size:clamp(64px,10vw,150px);font-weight:850;letter-spacing:-.06em;line-height:.85}
+.ch span{color:var(--blue)}
+.cl p{margin:30px 0 28px;font-size:19px;max-width:38ch;opacity:.85}
+.comp{border:1.5px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:26px;padding:22px;display:grid;gap:16px;background:color-mix(in srgb,var(--bg) 4%,transparent)}
+.cbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font:500 13px var(--mono)}
+.cbar>span:first-child{opacity:.65}#cst.ok{color:var(--blue)}
+.intent{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.intent legend{font:500 13px var(--mono);opacity:.65;margin-bottom:10px;padding:0}
+.intent label{position:relative}
+.intent input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.intent span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
+.intent input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.intent input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.fl{display:grid;gap:6px;font:500 13px var(--mono)}.fl>span{opacity:.65}
+.comp input:not([type=radio]),.comp textarea{font:16px Geist,system-ui,sans-serif;color:inherit;background:color-mix(in srgb,var(--bg) 6%,transparent);border:1.5px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;resize:vertical}
+.comp input:focus,.comp textarea:focus{outline:none;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cpk{margin:0;font:12.5px/1.6 var(--mono);padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 8%,transparent);white-space:pre-wrap;overflow-wrap:anywhere;min-height:96px;opacity:.9}
+.cact{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.cnote{font-size:14px;opacity:.65;max-width:30ch}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.comp{padding:16px}}
+#contact .btn{border-color:var(--bg);color:var(--bg)}
+#contact .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+#contact .btn:hover{background:var(--bg);color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:110px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);font:500 13px var(--mono);opacity:.7}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="cgrid">
+    <div class="cl">
+      <h2 class="ch">Ping<br>me<span>.</span></h2>
+      <p>Hiring for an SDE or security internship, a placement role, or need a site built? Pick a reason, write a line, and send it straight to my LinkedIn.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.linkedin.com/in/arveen" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/arvinkhan" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <form class="comp" id="comp" autocomplete="on">
+      <div class="cbar"><span>new packet → arveen</span><span id="cst">ready</span></div>
+      <fieldset class="intent"><legend>Reaching out about</legend>
+        <label><input type="radio" name="why" value="an SDE or security internship" checked><span>Internship</span></label>
+        <label><input type="radio" name="why" value="a placement role"><span>Placement role</span></label>
+        <label><input type="radio" name="why" value="a freelance project"><span>Freelance project</span></label>
+        <label><input type="radio" name="why" value="connecting"><span>Just saying hi</span></label>
+      </fieldset>
+      <div class="two">
+        <label class="fl"><span>Your name</span><input id="cn" name="name" autocomplete="name" required></label>
+        <label class="fl"><span>Company</span><input id="cc" name="organization" autocomplete="organization"></label>
+      </div>
+      <label class="fl"><span>Message</span><textarea id="cm" rows="3" placeholder="A line about the role or project"></textarea></label>
+      <pre class="cpk" id="cpk" aria-live="polite"></pre>
+      <div class="cact"><a class="btn p" id="csend" href="https://www.linkedin.com/in/arveen" target="_blank" rel="noopener">Copy &amp; open LinkedIn ↗</a><span class="cnote">Copies your message, then opens my profile. Hit Message and paste.</span></div>
+    </form>
+  </div>
+  <div class="foot"><span>© 2026 Arveen Khan</span><span>html · css · canvas</span><a href="#top">back to top ↑</a></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const inkC=()=>getComputedStyle(document.body).color;
+const MONO='"Geist Mono", ui-monospace, Menlo, monospace';
+const GH='https://github.com/arvinkhan';
+
+/* ---------------- data ---------------- */
+const P=[
+ {id:'swiftroute',name:'SwiftRoute',st:'Public',g:0,c:'#ff8fc8',f:'#111114',hi:'#ffffff',
+  prob:'Fixed-timer signals give green to empty roads while the busy ones queue.',
+  built:'YOLOv9 detects vehicles on four road feeds, a tracker counts them, and a density-based priority algorithm hands green time to the most congested lane.',
+  stack:['Python','YOLOv9','OpenCV'],link:['View code on GitHub ↗',GH+'/SwiftRoute']}
+];
+const HUB=[['SwiftRoute','#ff8fc8'],['Backend','#2f45ff'],['Frontend','#ff5a36'],['Data','#ffc933'],['Vision','#ff8fc8'],['Infra & tests','#9d9da8']];
+const SK=[['Python',[0,1,4]],['TypeScript',[1,2]],['FastAPI',[1]],['Django',[1]],['Express',[1]],['PostgreSQL',[3]],['SQLAlchemy',[3]],['SQLite',[3]],['Next.js',[2]],['Docker',[5]],['OpenCV',[0,4]],['YOLOv9',[0,4]],['MediaPipe',[4]],['Pytest',[5]],['Render',[5]]];
+
+/* ---------------- render cases ---------------- */
+$('#cases').innerHTML=P.map((p,i)=>`<article class="case" style="--i:${i};--c:${p.c};--f:${p.f}">
+ <div class="ctext">
+  <div class="ctop"><span>public build</span><span class="pill${p.st==='Live'?' live':''}">${esc(p.st)}</span></div>
+  <h3 class="dc">${esc(p.name)}</h3>
+  <dl class="kv"><div><dt>problem</dt><dd>${esc(p.prob)}</dd></div><div><dt>built</dt><dd>${esc(p.built)}</dd></div></dl>
+  <ul class="chips">${p.stack.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <div class="clink">${p.link?`<a href="${esc(p.link[1])}" target="_blank" rel="noopener">${esc(p.link[0])}</a>`:''}${p.st!=='Public'?'<span>repo private · code on request</span>':''}</div>
+ </div>
+ <div class="cart"><canvas data-i="${i}" aria-hidden="true"></canvas></div>
+</article>`).join('');
+
+/* ---------------- decrypt headings ---------------- */
+const G='!<>-_\\/[]{}=+*^?#0123456789ABCDEF';
+function decrypt(el){if(RM||el.dataset.done)return;el.dataset.done=1;const t=el.textContent,n=t.length;let f=0;const iv=setInterval(()=>{el.textContent=[...t].map((c,i)=>c===' '||c==='\n'||i<f/2?c:G[Math.random()*G.length|0]).join('');if(++f>n*2+2){clearInterval(iv);el.textContent=t}},28)}
+
+/* ---------------- reveal ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);if(t.classList.contains('dc'))decrypt(t);else t.classList.add('in')}),{threshold:.2});
+$$('.rv,.dc').forEach(el=>io.observe(el));
+
+/* ---------------- decrypted % ---------------- */
+const dp=$('#dpct');let sq=0;
+const onS=()=>{sq=0;const m=document.documentElement.scrollHeight-innerHeight;dp.textContent=(m>0?Math.round(scrollY/m*100):0)+'%'};
+addEventListener('scroll',()=>{if(!sq){sq=1;requestAnimationFrame(onS)}},{passive:true});onS();
+
+/* ================= ASCII padlock (raymarched SDF) ================= */
+const LC=$('#lock'),lx=LC.getContext('2d'),RAMP=' .,:;-=+*#%@';
+let CW=0,CH=0,cols=0,rows=0,cw=8,ch=15,fs=13,dpr=1;
+let yaw=-.5,pitch=.28,tyaw=-.5,tpitch=.28,mx=0,my=0,u=0,uT=0,forced=0,lockOn=true;
+function sdLock(px,py,pz,o){
+ const bx=Math.abs(px)-.62,by=Math.abs(py+.4)-.48,bz=Math.abs(pz)-.24;
+ let body=Math.hypot(Math.max(bx,0),Math.max(by,0),Math.max(bz,0))+Math.min(Math.max(bx,by,bz),0)-.11;
+ const hole=Math.min(Math.hypot(px,py+.26)-.1,Math.max(Math.abs(px)-.045,Math.abs(py+.46)-.15));
+ body=Math.max(body,-Math.max(hole,pz+.12));
+ const R=.46,r=.15,yc=.2,a=o*1.35,c=Math.cos(a),s=Math.sin(a);
+ const qy=py-o*.34,tx=px+R;let sx=c*tx-s*pz-R,sz=s*tx+c*pz;
+ let sh=1e9;const vy=qy-yc;if(vy>0)sh=Math.hypot(Math.hypot(sx,vy)-R,sz)-r;
+ const ly=Math.min(Math.max(qy,-.06),yc);
+ sh=Math.min(sh,Math.hypot(sx+R,qy-ly,sz)-r,Math.hypot(sx-R,qy-ly,sz)-r);
+ return Math.min(body,sh);
+}
+function sizeLock(){const r=LC.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);CW=r.width;CH=r.height;LC.width=CW*dpr;LC.height=CH*dpr;lx.setTransform(dpr,0,0,dpr,0,0);
+ fs=CW<520?11:13;lx.font=`500 ${fs}px ${MONO}`;cw=lx.measureText('M').width||fs*.6;ch=Math.round(fs*1.18);cols=Math.floor(CW/cw);rows=Math.floor(CH/ch);drawLock()}
+function drawLock(){
+ if(!cols)return;const asp=(cols*cw)/(rows*ch),F=CW<520?2.4:2.65,cy_=Math.cos(yaw),sy_=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ let Lx=-.55,Ly=.75,Lz=-.6;{const n=Math.hypot(Lx,Ly,Lz);Lx/=n;Ly/=n;Lz/=n}
+ const rot=(x,y,z)=>{let y1=cp*y+sp*z,z1=-sp*y+cp*z;return [cy_*x-sy_*z1,y1,sy_*x+cy_*z1]};
+ const[lox,loy,loz]=rot(Lx,Ly,Lz);const[ox,oy,oz]=rot(0,.2,-3.6);
+ const base=[],hi=[],bg=[];
+ for(let j=0;j<rows;j++){let a='',b='',g='';const v=-((j+.5)/rows*2-1);
+  for(let i=0;i<cols;i++){const uu=((i+.5)/cols*2-1)*asp;
+   let[dx,dy,dz]=rot(uu,v,F);const dn=Math.hypot(dx,dy,dz);dx/=dn;dy/=dn;dz/=dn;
+   let t=2.2,hit=false,px,py,pz;
+   for(let k=0;k<44;k++){px=ox+dx*t;py=oy+dy*t;pz=oz+dz*t;const d=sdLock(px,py,pz,u);if(d<.004){hit=true;break}t+=d;if(t>5.4)break}
+   if(hit){const e=.006,k1=sdLock(px+e,py-e,pz-e,u),k2=sdLock(px-e,py-e,pz+e,u),k3=sdLock(px-e,py+e,pz-e,u),k4=sdLock(px+e,py+e,pz+e,u);
+    let nx=k1-k2-k3+k4,ny=-k1-k2+k3+k4,nz=-k1+k2-k3+k4;const nn=Math.hypot(nx,ny,nz)||1;nx/=nn;ny/=nn;nz/=nn;
+    const df=Math.max(0,nx*lox+ny*loy+nz*loz),hx=lox-dx,hy=loy-dy,hz=loz-dz,hn=Math.hypot(hx,hy,hz)||1,sp=Math.pow(Math.max(0,(nx*hx+ny*hy+nz*hz)/hn),24),rim=Math.pow(1-Math.abs(nx*dx+ny*dy+nz*dz),2)*.3,bv=Math.pow(Math.max(0,Math.min(1,.18+.62*df+.45*sp+rim-(t-3.15)*.5)),.85);
+    const chh=RAMP[1+Math.min(RAMP.length-2,Math.floor(bv*(RAMP.length-1)))];
+    if(bv>.82){a+=' ';b+=chh}else{a+=chh;b+=' '}g+=' ';
+   }else{a+=' ';b+=' ';g+=(i%4===0&&j%2===0)?'·':' '}
+  }base.push(a);hi.push(b);bg.push(g)}
+ lx.clearRect(0,0,CW,CH);lx.font=`500 ${fs}px ${MONO}`;lx.textBaseline='top';
+ const ox0=(CW-cols*cw)/2,oy0=(CH-rows*ch)/2;
+ lx.fillStyle=css('--faint')||'#ddd';bg.forEach((l,j)=>lx.fillText(l,ox0,oy0+j*ch));
+ lx.fillStyle=inkC();base.forEach((l,j)=>lx.fillText(l,ox0,oy0+j*ch));
+ lx.fillStyle='#2f45ff';hi.forEach((l,j)=>lx.fillText(l,ox0,oy0+j*ch));
+}
+new ResizeObserver(sizeLock).observe(LC);
+document.fonts?.ready.then(sizeLock);
+const hero=$('.hero'),lst=$('#lst'),lh=$('#lhint');
+hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+LC.addEventListener('click',()=>{forced=forced?0:1});
+const scrollU=()=>Math.min(1,Math.max(0,scrollY/(innerHeight*.45)));
+let lt=0,lraf=0;
+function lockLoop(t){if(t-lt>33){lt=t;tyaw=-.5+t*.00035+mx*.7;tpitch=.28+my*.25;yaw+=(tyaw-yaw)*.12;pitch+=(tpitch-pitch)*.12;uT=Math.max(scrollU(),forced);u+=(uT-u)*.14;
+  lst.textContent=u<.04?'locked':u>.96?'unlocked':`unlocking ${Math.round(u*100)}%`;lst.classList.toggle('ok',u>.96);lh.textContent=u>.96?'access granted':'scroll or click to unlock';drawLock()}
+ lraf=lockOn?requestAnimationFrame(lockLoop):0}
+if(!RM)new IntersectionObserver(es=>{lockOn=es[0].isIntersecting;if(lockOn&&!lraf)lraf=requestAnimationFrame(lockLoop)}).observe(LC);
+else LC.addEventListener('click',()=>{u=forced;lst.textContent=u?'unlocked':'locked';drawLock()});
+
+/* ================= ASCII specimen ================= */
+const blank=(c,r)=>Array.from({length:r},()=>Array(c).fill(' '));
+const put=(g,x,y,s)=>{if(y<0||y>=g.length)return;for(let k=0;k<s.length;k++){const xx=x+k;if(xx>=0&&xx<g[0].length)g[y][xx]=s[k]}};
+const join=g=>g.map(r=>r.join(''));
+const GEN=[
+ // SwiftRoute: intersection
+ (c,r,t)=>{const A=blank(c,r),H=blank(c,r);const cy=Math.floor(r/2),cx=Math.floor(c/2),hw=6,hh=2;
+  for(let x=0;x<c;x++){if(Math.abs(x-cx)>hw){A[cy-hh-1][x]='═';A[cy+hh+1][x]='═';if(x%3===0)A[cy][x]='-'}}
+  for(let y=1;y<r;y++){if(Math.abs(y-cy)>hh+1){A[y][cx-hw-1]='║';A[y][cx+hw+1]='║';if(y%2===0)A[y][cx]='¦'}}
+  const ph=Math.floor(t/3.2)%2;
+  const L=c,stopE=cx-hw-2,stopW=cx+hw+2;
+  const lane=(n,speed,len,stop,dir,red)=>{let ps=[];for(let k=0;k<n;k++)ps.push(((k*len/n+t*speed)%len+len)%len);if(red){const app=ps.map((p,i)=>[p,i]).filter(([p])=>dir>0?p<stop&&p>stop-len*.5:p>stop&&p<stop+len*.5).sort((a,b)=>dir>0?b[0]-a[0]:a[0]-b[0]);app.forEach(([p,i],q)=>{ps[i]=dir>0?Math.min(p,stop-q*2):Math.max(p,stop+q*2)})}return ps.map(Math.floor)};
+  lane(6,9,L,stopE,1,ph===1).forEach(x=>{if(x>=0&&x<c)(ph===1&&x<=stopE?H:A)[cy-1][x]='▶'});
+  lane(6,9,L,stopW,-1,ph===1).forEach(x=>{const xx=c-1-x;if(xx>=0&&xx<c)(ph===1&&xx>=stopW?H:A)[cy+1][xx]='◀'});
+  const stopN=cy-hh-2,stopS=cy+hh+2;
+  lane(4,4,r,stopN,1,ph===0).forEach(y=>{if(y>=0&&y<r)(ph===0&&y<=stopN?H:A)[y][cx-3]='▼'});
+  lane(4,4,r,stopS,-1,ph===0).forEach(y=>{const yy=r-1-y;if(yy>=0&&yy<r)(ph===0&&yy>=stopS?H:A)[yy][cx+3]='▲'});
+  put(A,1,0,`SWIFTROUTE · EW ${ph?'STOP':'GO  '} · NS ${ph?'GO  ':'STOP'}`);return[join(A),join(H)]}
+];
+const specs=$$('.cart canvas').map(cv=>({cv,x:cv.getContext('2d'),i:+cv.dataset.i,w:0,h:0,on:false}));
+function sizeSpec(s){const r=s.cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);s.w=r.width;s.h=r.height;s.cv.width=s.w*d;s.cv.height=s.h*d;s.x.setTransform(d,0,0,d,0,0);s.fs=s.w<420?11:13;s.x.font=`500 ${s.fs}px ${MONO}`;s.cw=s.x.measureText('M').width||s.fs*.6;s.ch=Math.round(s.fs*1.35);s.c=Math.floor((s.w-20)/s.cw);s.r=Math.floor((s.h-20)/s.ch);drawSpec(s,0)}
+function drawSpec(s,t){if(!s.c||!s.r)return;const p=P[s.i],L=GEN[p.g](s.c,s.r,t),cols_=[p.f,p.hi,p.hi2||p.hi];s.x.clearRect(0,0,s.w,s.h);s.x.font=`500 ${s.fs}px ${MONO}`;s.x.textBaseline='top';
+ const ox=(s.w-s.c*s.cw)/2,oy=(s.h-s.r*s.ch)/2;L.forEach((lines,k)=>{s.x.fillStyle=cols_[k];lines.forEach((l,j)=>s.x.fillText(l,ox,oy+j*s.ch))})}
+const sro=new ResizeObserver(es=>es.forEach(e=>{const s=specs.find(x=>x.cv===e.target);if(s)sizeSpec(s)}));specs.forEach(s=>sro.observe(s.cv));
+document.fonts?.ready.then(()=>specs.forEach(sizeSpec));
+if(!RM){const sio=new IntersectionObserver(es=>es.forEach(e=>{const s=specs.find(x=>x.cv===e.target);if(s)s.on=e.isIntersecting}));specs.forEach(s=>sio.observe(s.cv));
+ let st=0;const sl=t=>{if(t-st>90){st=t;specs.forEach(s=>s.on&&drawSpec(s,t/1000))}requestAnimationFrame(sl)};requestAnimationFrame(sl)}
+
+/* ================= stack node graph ================= */
+const NC=$('#net'),nx=NC.getContext('2d');let NW=0,NH=0,nodes=[],edges=[],hov=-1,drag=-1,alpha=1,netOn=false,nraf=0;
+nodes=[...HUB.map((h,i)=>({id:i,label:h[0],proj:true,col:h[1],r:i?24:32})),...SK.map(([n],k)=>({id:HUB.length+k,label:n,proj:false,r:6}))];
+SK.forEach(([n,ps],k)=>ps.forEach(j=>edges.push([HUB.length+k,j])));
+const adj=nodes.map(()=>new Set());edges.forEach(([a,b])=>{adj[a].add(b);adj[b].add(a)});
+$('#netlist').innerHTML=SK.map(([n,ps])=>`<li>${esc(n)}: ${ps.map(j=>esc(HUB[j][0])).join(', ')}</li>`).join('');
+function sizeNet(){const r=NC.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),first=!NW;NW=r.width;NH=r.height;NC.width=NW*d;NC.height=NH*d;nx.setTransform(d,0,0,d,0,0);
+ if(first){nodes.forEach((n,i)=>{if(n.proj){const a=i/HUB.length*Math.PI*2-1.2;n.x=NW/2+Math.cos(a)*NW*.3;n.y=NH/2+Math.sin(a)*NH*.3}n.vx=0;n.vy=0});nodes.forEach((n,i)=>{if(!n.proj){const ps=SK[i-HUB.length][1];let x=0,y=0;ps.forEach(j=>{x+=nodes[j].x;y+=nodes[j].y});n.x=x/ps.length+(Math.random()-.5)*80;n.y=y/ps.length+(Math.random()-.5)*80}})}
+ nodes.forEach(n=>{n.x=Math.min(NW-20,Math.max(20,n.x));n.y=Math.min(NH-20,Math.max(20,n.y))});alpha=1;if(first)for(let k=0;k<320;k++)stepNet();alpha=.4;drawNet()}
+function stepNet(){const k=Math.min(NW,NH)*(NW<600?.2:.24),Rp=NW<600?.5:1;
+ for(let i=0;i<nodes.length;i++){const a=nodes[i];for(let j=i+1;j<nodes.length;j++){const b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1;const f=(a.proj&&b.proj?42000:a.proj||b.proj?9000:5200)*Rp/d2,d=Math.sqrt(d2);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
+ edges.forEach(([i,j])=>{const a=nodes[i],b=nodes[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const f=(d-k)*.012;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f});
+ nodes.forEach((n,i)=>{n.vx+=(NW/2-n.x)*.0025;n.vy+=(NH/2-n.y)*.004;if(i===drag){n.vx=n.vy=0;return}n.vx*=.82;n.vy*=.82;n.x+=n.vx*alpha;n.y+=n.vy*alpha;n.x=Math.min(NW-n.r-8,Math.max(n.r+8,n.x));n.y=Math.min(NH-n.r-8,Math.max(n.r+8,n.y))});
+ alpha=Math.max(.06,alpha*.995)}
+function drawNet(){nx.clearRect(0,0,NW,NH);const ink=inkC(),act=hov>=0?hov:drag;const lit=i=>act<0||i===act||adj[act].has(i);
+ edges.forEach(([i,j])=>{const a=nodes[i],b=nodes[j],on=act>=0&&(i===act||j===act);nx.strokeStyle=on?'#2f45ff':ink;nx.globalAlpha=act<0?.35:on?1:.08;nx.lineWidth=on?2.2:1.2;nx.beginPath();nx.moveTo(a.x,a.y);nx.lineTo(b.x,b.y);nx.stroke()});
+ nx.globalAlpha=1;nodes.forEach((n,i)=>{nx.globalAlpha=lit(i)?1:.18;
+  if(n.proj){nx.fillStyle=n.col;nx.beginPath();nx.arc(n.x,n.y,n.r,0,7);nx.fill();nx.lineWidth=2;nx.strokeStyle=ink;nx.stroke();nx.fillStyle=ink;nx.font=`700 14px Geist, system-ui, sans-serif`;nx.textAlign='center';nx.fillText(n.label,n.x,n.y+n.r+18)}
+  else{nx.fillStyle=i===act?'#2f45ff':ink;nx.beginPath();nx.arc(n.x,n.y,i===act?8:n.r,0,7);nx.fill();nx.font=`500 12.5px ${MONO}`;nx.textAlign='left';nx.fillText(n.label,n.x+11,n.y+4)}});
+ nx.globalAlpha=1}
+function netLoop(){stepNet();drawNet();nraf=netOn?requestAnimationFrame(netLoop):0}
+new ResizeObserver(sizeNet).observe(NC);
+const pick=(x,y)=>{let best=-1,bd=1e9;nodes.forEach((n,i)=>{const d=Math.hypot(n.x-x,n.y-y);if(d<Math.max(n.r+10,22)&&d<bd){bd=d;best=i}});return best};
+const pos=e=>{const r=NC.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+NC.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(drag>=0){nodes[drag].x=x;nodes[drag].y=y;alpha=Math.max(alpha,.5)}else{hov=pick(x,y);NC.style.cursor=hov>=0?'grab':'default'}if(RM)drawNet()});
+NC.addEventListener('pointerdown',e=>{const[x,y]=pos(e),p=pick(x,y);if(p<0)return;drag=p;hov=p;NC.setPointerCapture(e.pointerId);NC.style.cursor='grabbing'});
+const endDrag=()=>{drag=-1;NC.style.cursor='default'};NC.addEventListener('pointerup',endDrag);NC.addEventListener('pointercancel',endDrag);
+NC.addEventListener('pointerleave',()=>{if(drag<0){hov=-1;if(RM)drawNet()}});
+if(RM){for(let k=0;k<400;k++)stepNet();drawNet()}else new IntersectionObserver(es=>{netOn=es[0].isIntersecting;if(netOn&&!nraf)nraf=requestAnimationFrame(netLoop)}).observe(NC);
+
+/* ================= reach-out composer ================= */
+const cf=$('#comp'),cpk=$('#cpk'),cst=$('#cst');
+const msg=()=>{const n=$('#cn').value.trim(),o=$('#cc').value.trim(),w=cf.querySelector('input[name=why]:checked').value,m=$('#cm').value.trim();
+ return `Hi Arveen,\n\nI'm ${n||'(your name)'}${o?` from ${o}`:''}, reaching out about ${w}.${m?`\n\n${m}`:''}\n\nSent via your portfolio.`};
+const upd=()=>{cpk.textContent=msg();cst.textContent='ready';cst.classList.remove('ok')};
+cf.addEventListener('input',upd);cf.addEventListener('change',upd);upd();
+cf.addEventListener('submit',e=>e.preventDefault());
+$('#csend').addEventListener('click',e=>{
+ if(!$('#cn').value.trim()){e.preventDefault();$('#cn').focus();cst.textContent='add your name first';return}
+ const t=msg(),fail=()=>{cst.textContent='copy blocked, select the text above'};
+ try{navigator.clipboard.writeText(t).then(()=>{cst.textContent='copied ✓ paste it on LinkedIn';cst.classList.add('ok')},fail)}catch(_){fail()}
+ if(!RM){const H='0123456789abcdef';let f=0;const iv=setInterval(()=>{cpk.textContent=[...t].map((c,i)=>c==='\n'||c===' '||i<f*8?c:H[Math.random()*16|0]).join('');if(++f*8>t.length){clearInterval(iv);cpk.textContent=t}},22)}
+});
+
+/* theme change repaint */
+new MutationObserver(()=>{drawLock();drawNet()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
